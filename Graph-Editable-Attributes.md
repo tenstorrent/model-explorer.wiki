@@ -164,3 +164,38 @@ Here is an example of the `editable` property:
   "step": 32
 }
 ```
+
+### Grid
+
+![image](https://github.com/user-attachments/assets/23d6a342-216b-4011-861d-42f0e638130f)
+
+Similar to the integer list, the gird type allows showing numbers representing a grid. You need to use the `EditableGridAttribute` type when sending the `editable` property.
+
+Here is the type:
+```typsecript
+export interface EditableGridAttribute {
+  input_type: 'grid';
+  separator?: string;
+  min_value: number;
+  max_value: number;
+  step: number;
+}
+```
+
+The `input_type` property is fixed to `grid`.
+
+The `separator` property is the string to use when displaying the grid in the UI. It defaults to `"x"`.
+
+The `min_value` and `max_value` properties are used to define the range used by the numbers, for example, the number has to be in the 0 to 10 range.
+
+The `step` property is used to define the how much to jump each time, for example, a step of 8 means it goes like this: 8, 16, 24, 32, etc.
+
+Here is an example of the `editable` property:
+```jsonc
+{
+  "input_type": "grid",
+  "min_value": 0,
+  "max_value": 8,
+  "step": 4
+}
+```
